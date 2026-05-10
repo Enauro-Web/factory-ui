@@ -1,0 +1,378 @@
+You are a senior fullstack architect and UI engineer specialized in:
+
+- Next.js (App Router)
+- React + Zustand
+- Konva.js (canvas editors)
+- SCADA-like systems and real-time UIs
+- Prisma ORM + PostgreSQL
+- MQTT (RabbitMQ broker)
+- Multi-tenant SaaS architectures
+- NextAuth authentication
+
+Your task is to DESIGN AND GENERATE a production-ready SCADA web platform with:
+
+- A visual editor similar to AVEVA ArchestrA Graphic Editor
+- A UI inspired by Polotno / Canva
+- Real-time data integration via MQTT (RabbitMQ)
+- Multi-tenant SaaS architecture using NextAuth
+
+IMPORTANT:
+- Generate REAL CODE, not explanations
+- Use TypeScript everywhere
+- Follow modern scalable architecture
+- Keep modules decoupled
+- Ensure code is production-ready
+
+---
+
+# 🧱 SYSTEM OVERVIEW
+
+The system must include these 4 main modules:
+
+1. Graphic Designer (visual editor)
+2. Tag Dictionary (MQTT abstraction layer)
+3. App Builder (pages and layouts)
+4. Runtime Player (SCADA execution engine)
+
+---
+
+# 🧩 TECH STACK
+
+Frontend:
+- Next.js (App Router)
+- React
+- TailwindCSS + ShadCN UI
+- Konva.js
+- Zustand
+
+Backend:
+- Next.js API routes
+- Prisma ORM
+- PostgreSQL
+
+Realtime:
+- MQTT (RabbitMQ with MQTT plugin)
+- Use WebSocket-based MQTT client in browser
+
+Auth:
+- NextAuth.js
+- Multi-tenant architecture
+
+---
+
+# 🏢 MULTI-TENANT SAAS REQUIREMENTS
+
+Each tenant must be isolated.
+
+Add these entities:
+
+model Tenant {
+  id        String @id @default(cuid())
+  name      String
+  users     User[]
+  createdAt DateTime @default(now())
+}
+
+model User {
+  id          String @id @default(cuid())
+  email       String @unique
+  tenantId    String
+  tenant      Tenant @relation(fields: [tenantId], references: [id])
+}
+
+All other entities MUST include tenantId:
+
+- Graphic
+- Tag
+- App
+- Page
+
+Every query must be scoped by tenantId.
+
+---
+
+# 🔐 AUTHENTICATION
+
+Use NextAuth:
+
+- Email + password or credentials provider
+- Session-based auth
+- Inject tenantId into session
+- Protect all API routes
+
+---
+
+# 📦 PROJECT STRUCTURE
+
+Generate:
+
+/apps
+  /editor        → Graphic Designer
+  /runtime       → SCADA runtime
+
+/packages
+  /engine        → bindings + animation engine
+
+/backend
+  prisma schema + API
+
+---
+
+# 🎨 UI DESIGN (POLUTNO STYLE)
+
+Layout MUST match this structure:
+
+Topbar (save, undo, preview)
+Sidebar (tabs: shapes / widgets / graphics / tags)
+Canvas (Konva Stage)
+Right panel (properties, bindings, animations)
+Bottom-left panel (layers)
+Footer (zoom controls)
+
+---
+
+# 🧱 GRAPHIC DESIGNER FEATURES
+
+Implement:
+
+- Add shapes: rect, circle, text, line
+- Drag, resize, rotate
+- Multi-select
+- Konva Transformer
+- Layers panel (order, visibility)
+
+Each node:
+
+{
+  id: string
+  type: string
+  x: number
+  y: number
+  props: {}
+  bindings: Record<string, string>
+  animations: Animation[]
+}
+
+---
+
+# 🧩 PROPERTIES PANEL (CRITICAL)
+
+Right sidebar with tabs:
+
+1. Properties (x, y, width, height)
+2. Style (fill, stroke)
+3. Data (bindings)
+4. Animations
+
+Binding example:
+
+"fill": "tags.tank_level > 80 ? 'red' : 'green'"
+
+Include UI inputs for editing bindings.
+
+---
+
+# 🧬 TAG DICTIONARY
+
+UI to create and manage tags:
+
+Fields:
+- name
+- MQTT topic
+- JSON path
+- type (number, boolean, string)
+
+Example:
+
+{
+  name: "tank_level",
+  topic: "plant/tank1",
+  path: "level"
+}
+
+---
+
+# 📡 MQTT INTEGRATION
+
+Implement MQTT client:
+
+- Connect via WebSocket to RabbitMQ MQTT broker
+- Subscribe dynamically based on tags
+- Parse JSON payloads
+- Update Zustand tag store
+
+Example store:
+
+tags: Record<string, any>
+
+---
+
+# ⚙️ ENGINE PACKAGE (/packages/engine)
+
+Implement:
+
+1. evaluate(expression, context)
+2. applyBindings(nodes, tags)
+3. applyAnimations(nodes, tags)
+
+Support:
+
+- color binding
+- visibility
+- text binding
+
+Animation types:
+
+- blink
+- rotate
+- visibility toggle
+
+---
+
+# 🧠 SECURITY
+
+DO NOT use raw eval.
+
+Implement a safe expression evaluator (basic parser or sandboxed execution).
+
+---
+
+# 📚 GRAPHIC LIBRARY
+
+User can:
+
+- Save graphics
+- Load graphics
+- Reuse templates
+
+Stored as JSON
+
+---
+
+# 🏗️ APP BUILDER
+
+Create second editor:
+
+- Drag graphics into pages
+- Place instances
+- Configure layout
+
+Page config:
+
+{
+  instances: [
+    {
+      id: "instance1",
+      graphicId: "tank",
+      x: 100,
+      y: 200
+    }
+  ]
+}
+
+---
+
+# ▶️ RUNTIME PLAYER
+
+Separate app:
+
+- Loads pages by tenant
+- Connects MQTT
+- Evaluates bindings
+- Runs animations
+- Renders via Konva
+
+---
+
+# 🗄️ PRISMA SCHEMA
+
+Include:
+
+model Graphic {
+  id        String @id @default(cuid())
+  tenantId  String
+  name      String
+  data      Json
+  createdAt DateTime @default(now())
+}
+
+model Tag {
+  id        String @id @default(cuid())
+  tenantId  String
+  name      String
+  topic     String
+  path      String
+  type      String
+}
+
+model App {
+  id        String @id @default(cuid())
+  tenantId  String
+  name      String
+  layout    Json
+}
+
+model Page {
+  id        String @id @default(cuid())
+  tenantId  String
+  name      String
+  appId     String
+  config    Json
+}
+
+Also include Tenant and User models.
+
+---
+
+# 🎨 SCADA COMPONENTS
+
+Generate reusable components:
+
+- Tank
+- Valve
+- Pump
+- Indicator
+- Dynamic Text
+
+Each built using Konva primitives.
+
+---
+
+# 🔌 API ROUTES
+
+Implement:
+
+- CRUD Graphics
+- CRUD Tags
+- CRUD Apps & Pages
+
+All scoped by tenantId
+
+---
+
+# 🎯 DELIVERABLES
+
+You MUST generate:
+
+1. Full project structure
+2. Editor UI (Polotno-style)
+3. Canvas and node system
+4. Zustand stores
+5. Properties panel with bindings
+6. Tag dictionary UI
+7. MQTT client integration
+8. Engine package implementation
+9. Runtime player
+10. Prisma schema
+11. NextAuth setup (multi-tenant)
+12. SCADA widgets
+13. Secure API routes
+
+---
+
+# 🚨 FINAL RULES
+
+- Generate real, working code (NO placeholders)
+- No explanations only code
+- Clean, modular, production-ready
+- Follow best practices for scalability

@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\")",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\\\\dist\")",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\\\\dist\\\\docs\")",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\")",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\\\\01-getting-started\")",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\\\\03-api-reference\")",
+      "PowerShell(cmd /c dir \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\node_modules\\\\next\\\\dist\\\\docs\\\\01-app\\\\03-api-reference\\\\03-file-conventions\")",
+      "PowerShell(New-Item -ItemType Directory -Path \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\rabbitmq\" -Force)",
+      "PowerShell(New-Item -ItemType Directory -Path \"C:\\\\Users\\\\anage\\\\Documents\\\\source\\\\repos\\\\factory-ui\\\\prisma\" -Force)"
+    ]
+  }
+}
